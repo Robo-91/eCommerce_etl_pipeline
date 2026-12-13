@@ -60,6 +60,13 @@ CREATE TABLE FactOrderItem (
 	ShippingLimitDateKey INT,
 	Price DECIMAL(18,2),
 	FreightValue DECIMAL(18,2)
+
+	/* Foreign Keys */
+	CONSTRAINT FK_OrderItems_Product FOREIGN KEY (ProductKey) REFERENCES DimProduct(ProductKey),
+	CONSTRAINT FK_OrderItems_Seller FOREIGN KEY (SellerKey) REFERENCES DimSeller(SellerKey),
+	CONSTRAINT FK_OrderItems_Customer FOREIGN KEY (CustomerKey) REFERENCES DimCustomer(CustomerKey),
+	CONSTRAINT FK_OrderItems_OrderPurchaseDate FOREIGN KEY (OrderPurchaseDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT Fk_OrderItems_ShippingLimitDate FOREIGN KEY (ShippingLimitDateKey) REFERENCES DimDate(DateKey)
 )
 
 CREATE TABLE FactOrder (
@@ -72,13 +79,19 @@ CREATE TABLE FactOrder (
 	OrderDeliveredCarrierDateKey INT,
 	OrderDeliveredCustomerDateKey INT,
 	OrderEstimatedDeliveryDateKey INT,
+
+	/* Foreign Keys */
 	CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerKey) REFERENCES DimCustomer(CustomerKey),
-	CONSTRAINT FK_Orders_OrderPurchaseDate FOREIGN KEY (OrderPurchaseDateKey) REFERENCES DimDate(DateKey)
+	CONSTRAINT FK_Orders_OrderPurchaseDate FOREIGN KEY (OrderPurchaseDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT FK_Orders_OrderApprovedDate FOREIGN KEY (OrderApprovedDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT FK_Orders_OrderDeliveredCarrierDate FOREIGN KEY (OrderDeliveredCarrierDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT FK_Orders_OrderDeliveredCustomerDate FOREIGN KEY (OrderDeliveredCustomerDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT FK_Orders_OrderEstimatedDeliveryDate FOREIGN KEY (OrderEstimatedDeliveryDateKey) REFERENCES DimDate(DateKey)
 )
 
 CREATE TABLE FactOrderPayment (
 	OrderPaymentKey INT IDENTITY(1,1) PRIMARY KEY,
-	OrderId VARCHAR(35),
+	OrderSourceId VARCHAR(35),
 	PaymentSequential INT,
 	PaymentType VARCHAR(15),
 	PaymentInstallments INT,
@@ -88,14 +101,20 @@ CREATE TABLE FactOrderPayment (
 CREATE TABLE FactOrderReview (
 	OrderReviewKey INT IDENTITY(1,1) PRIMARY KEY,
 	ReviewSourceId VARCHAR(35),
-	OrderId VARCHAR(35),
+	OrderSourceId VARCHAR(35),
 	ReviewScore INT,
 	ReviewCommentTitle VARCHAR(50),
 	ReviewCommentMessage VARCHAR(500),
 	ReviewCreationDateKey INT,
 	ReviewAnswerDateKey INT,
 	CustomerKey INT,
-	OrderPurchaseDateKey INT
+	OrderPurchaseDateKey INT,
+
+	/* Foreign Keys */
+	CONSTRAINT FK_OrderReviews_ReviewCreationDate FOREIGN KEY (ReviewCreationDateKey) REFERENCES DimDate(DateKey),
+	CONSTRAINT FK_OrderReviews_ReviewAnswerDate FOREIGN KEY (ReviewAnswerDateKey) REFERENCES DimDate(Datekey),
+	CONSTRAINT FK_OrderReviews_Customer FOREIGN KEY (CustomerKey) REFERENCES DimCustomer(CustomerKey),
+	CONSTRAINT FK_OrderReviews_OrderPurchaseDate FOREIGN KEY (OrderPurchaseDateKey) REFERENCES DimDate(DateKey)
 )
 
 /*
