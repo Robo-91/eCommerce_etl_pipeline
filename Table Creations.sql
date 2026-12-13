@@ -95,7 +95,13 @@ CREATE TABLE FactOrderPayment (
 	PaymentSequential INT,
 	PaymentType VARCHAR(15),
 	PaymentInstallments INT,
-	PaymentValue NUMERIC(18,2)
+	PaymentValue NUMERIC(18,2),
+	CustomerKey INT,
+	OrderPurchaseDateKey INT,
+
+	/* Foreign Keys */
+	CONSTRAINT FK_OrderPayments_Customer FOREIGN KEY (CustomerKey) REFERENCES DimCustomer(CustomerKey),
+	CONSTRAINT FK_OrderPayments_OrderPurchaseDate FOREIGN KEY (OrderPurchaseDateKey) REFERENCES DimDate(DateKey)
 )
 
 CREATE TABLE FactOrderReview (
